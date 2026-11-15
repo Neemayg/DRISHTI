@@ -1,0 +1,327 @@
+.investigation-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 32px;
+}
+
+.investigation-header {
+  border-bottom: 1px solid var(--color-graphite);
+  padding-bottom: 24px;
+}
+
+.investigation-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 32px;
+  flex: 1;
+  min-height: 0;
+}
+
+.investigation-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.col-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-warm-neutral-gray);
+  margin-bottom: 8px;
+}
+
+/* Timeline */
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 40px;
+  left: 48px;
+  width: 1px;
+  background-color: var(--color-graphite);
+}
+
+.timeline-event {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  opacity: 0.6;
+}
+
+.timeline-event.active {
+  opacity: 1;
+}
+
+.event-time {
+  width: 40px;
+  font-size: 11px;
+  color: var(--color-warm-neutral-gray);
+  padding-top: 2px;
+}
+
+.event-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-graphite);
+  margin-top: 5px;
+  z-index: 2;
+}
+
+.pulse-red {
+  background-color: var(--color-red);
+  box-shadow: 0 0 8px var(--color-red);
+}
+
+.event-content {
+  flex: 1;
+}
+
+.event-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-warm-white);
+}
+
+.event-desc {
+  font-size: 12px;
+  color: var(--color-warm-neutral-gray);
+  line-height: 1.5;
+}
+
+.timeline-conclusion {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-red);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Evidence Graph */
+.col-graph {
+  background-color: var(--color-deep-charcoal);
+  border: 1px solid var(--color-graphite);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-canvas {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.graph-ring {
+  width: 250px;
+  height: 250px;
+  opacity: 0.15;
+}
+
+.graph-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.graph-center-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.graph-node {
+  position: absolute;
+  background-color: var(--color-obsidian);
+  border: 1px solid var(--color-graphite);
+  padding: 8px 12px;
+  border-radius: 4px;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gn-label {
+  font-size: 8px;
+  font-family: var(--font-mono);
+  color: var(--color-warm-neutral-gray);
+}
+
+.gn-value {
+  font-size: 12px;
+  color: var(--color-warm-white);
+  white-space: nowrap;
+}
+
+.graph-edge {
+  position: absolute;
+  background-color: rgba(69, 162, 158, 0.4);
+  height: 1px;
+  z-index: 1;
+  transform-origin: 0 50%;
+}
+
+.gn-1 { top: 20%; left: 10%; }
+.ge-1 { top: 25%; left: 30%; width: 100px; transform: rotate(30deg); }
+
+.gn-2 { top: 15%; right: 10%; }
+.ge-2 { top: 20%; right: 30%; width: 80px; transform: rotate(150deg); }
+
+.gn-3 { bottom: 20%; left: 15%; }
+.ge-3 { bottom: 25%; left: 35%; width: 90px; transform: rotate(-30deg); }
+
+.gn-4 { bottom: 15%; right: 15%; border-color: rgba(59, 130, 246, 0.4); }
+.ge-4 { bottom: 20%; right: 35%; width: 90px; transform: rotate(210deg); background-color: rgba(59, 130, 246, 0.4); }
+
+.graph-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 11px;
+  margin-top: 16px;
+}
+
+/* Decision Rail */
+.intelligence-card {
+  background-color: var(--color-deep-charcoal);
+  border: 1px solid var(--color-graphite);
+  padding: 20px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.risk-card {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, transparent 100%);
+}
+
+.risk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.risk-label {
+  font-size: 11px;
+  color: var(--color-warm-neutral-gray);
+}
+
+.risk-value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.risk-level {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.confidence {
+  font-size: 11px;
+  color: var(--color-warm-neutral-gray);
+  border-top: 1px solid var(--color-graphite);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.card-label {
+  font-size: 10px;
+  color: var(--color-warm-neutral-gray);
+  letter-spacing: 1px;
+}
+
+.card-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-warm-white);
+}
+
+.recommendation-card {
+  border-left: 2px solid var(--color-controlled-cyan);
+}
+
+.human-decision-panel {
+  margin-top: 8px;
+  padding: 20px;
+  border: 1px dashed var(--color-graphite);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.hd-header {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.hd-subtitle {
+  font-size: 12px;
+  color: var(--color-warm-neutral-gray);
+  margin-bottom: 24px;
+}
+
+.hd-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.hd-btn {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  border-radius: 4px;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.btn-investigate {
+  background-color: var(--color-graphite);
+  color: var(--color-warm-white);
+}
+
+.btn-reject {
+  background-color: transparent;
+  border: 1px solid var(--color-graphite);
+  color: var(--color-warm-neutral-gray);
+}
+
+.btn-approve {
+  background-color: var(--color-electric-blue);
+  color: white;
+}
+
+.btn-approve:hover {
+  background-color: #2563EB;
+}

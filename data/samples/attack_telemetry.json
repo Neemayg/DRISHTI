@@ -1,0 +1,12 @@
+{
+  "protocol": "udp",
+  "src_ip": "192.168.1.105",
+  "dst_ip": "10.0.0.50",
+  "src_port": 45120,
+  "dst_port": 53,
+  "duration_sec": 150.0,
+  "src_bytes": 10500,
+  "dst_bytes": 500,
+  "src_pkts": 50,
+  "dst_pkts": 5
+}

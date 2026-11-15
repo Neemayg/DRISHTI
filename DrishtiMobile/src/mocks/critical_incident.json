@@ -1,0 +1,64 @@
+{
+  "id": "INC-0241",
+  "timestamp": "2026-09-12T14:34:00Z",
+  "threat": {
+    "isMalicious": true,
+    "classification": "Credential Attack",
+    "riskLevel": "Critical",
+    "riskScore": 91,
+    "confidence": 0.94
+  },
+  "context": {
+    "source": "External (Multiple)",
+    "destination": "Internal DB Gateway",
+    "protocol": "tcp",
+    "relatedEvents": ["EVT-101", "EVT-102", "EVT-103"]
+  },
+  "evidence": [
+    {
+      "id": "EVD-01",
+      "source": "Authentication telemetry",
+      "timestamp": "2026-09-12T14:31:00Z",
+      "field": "failed_logins",
+      "observedValue": 14,
+      "significance": "Behavior differs from the expected activity pattern."
+    },
+    {
+      "id": "EVD-02",
+      "source": "Network Flow",
+      "timestamp": "2026-09-12T14:32:00Z",
+      "field": "source_expansion",
+      "observedValue": "4 distinct external IPs",
+      "significance": "Repeated source expansion indicating potential botnet or distributed attack."
+    },
+    {
+      "id": "EVD-03",
+      "source": "Authentication telemetry",
+      "timestamp": "2026-09-12T14:34:00Z",
+      "field": "successful_login",
+      "observedValue": 1,
+      "significance": "Successful login achieved after repeated failures."
+    }
+  ],
+  "explanation": {
+    "summary": "14 failed authentications from unusual source patterns followed by a successful login attempt.",
+    "factors": [
+      "High rate of failed logins (14 in 3 minutes).",
+      "Multiple distinct external IP addresses used.",
+      "Successful login detected from an unrecognized source."
+    ],
+    "uncertainty": "It is not yet confirmed if the successful login resulted in data exfiltration."
+  },
+  "recommendation": {
+    "action": "Investigate session activity",
+    "rationale": "Investigate source activity and rotate affected credentials if compromise is confirmed.",
+    "urgency": "critical"
+  },
+  "decision": {
+    "status": "pending"
+  },
+  "model": {
+    "name": "DRISHTI-Ensemble",
+    "version": "SOTA-MAX-v4.0"
+  }
+}

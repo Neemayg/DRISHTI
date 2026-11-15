@@ -1,0 +1,14 @@
+{
+  "name": "drishti-extension",
+  "version": "1.0.0",
+  "description": "DRISHTI Browser Extension for Security Intelligence",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && cp manifest.json dist/ && cp -r src/popup/*.html dist/popup/ 2>null || true",
+    "watch": "tsc -w"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.260",
+    "typescript": "^5.3.3"
+  }
+}

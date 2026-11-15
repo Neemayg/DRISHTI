@@ -1,0 +1,12 @@
+{
+  "protocol": "tcp",
+  "src_ip": "192.168.1.50",
+  "dst_ip": "10.0.0.1",
+  "src_port": 54321,
+  "dst_port": 443,
+  "duration_sec": 0.05,
+  "src_bytes": 200,
+  "dst_bytes": 800,
+  "src_pkts": 2,
+  "dst_pkts": 4
+}

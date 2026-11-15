@@ -1,0 +1,15 @@
+[package]
+name = "drishti-ingest"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+drishti-domain.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

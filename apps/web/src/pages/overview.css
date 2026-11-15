@@ -1,0 +1,198 @@
+.overview-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 32px;
+}
+
+.overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.eyebrow {
+  color: var(--color-warm-neutral-gray);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: var(--color-warm-neutral-gray);
+  font-size: 15px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.threat-landscape-panel {
+  background-color: var(--color-deep-charcoal);
+  border: 1px solid var(--color-graphite);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-graphite);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--color-warm-neutral-gray);
+}
+
+.badge {
+  background-color: rgba(69, 162, 158, 0.1);
+  color: var(--color-controlled-cyan);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.landscape-canvas {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(circle at center, rgba(31, 40, 51, 0.3) 0%, transparent 70%);
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.node {
+  position: absolute;
+  border-radius: 50%;
+  transition: all 0.5s ease;
+}
+
+.n-core { width: 40px; height: 40px; background-color: var(--color-graphite); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.n-auth { width: 24px; height: 24px; background-color: var(--color-graphite); top: 20%; left: 30%; }
+.n-db { width: 32px; height: 32px; background-color: var(--color-graphite); top: 70%; left: 70%; }
+
+.n-threat {
+  width: 16px; height: 16px; background-color: var(--color-red);
+  top: 30%; left: 70%;
+  box-shadow: 0 0 12px var(--color-red);
+  opacity: 0.2;
+}
+
+.n-threat.active {
+  opacity: 1;
+}
+
+.path {
+  position: absolute;
+  border: 1px dashed var(--color-graphite);
+}
+
+.p1 { top: 20%; left: 30%; width: 20%; height: 30%; border-bottom: none; border-right: none; }
+.p2 { top: 50%; left: 50%; width: 20%; height: 20%; border-top: none; border-left: none; }
+.p-threat { top: 30%; left: 50%; width: 20%; height: 20%; border-color: rgba(239, 68, 68, 0.2); border-bottom: none; border-left: none; opacity: 0; }
+.p-threat.active { opacity: 1; border-color: rgba(239, 68, 68, 0.6); }
+
+.threat-popover {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background-color: var(--color-obsidian);
+  border: 1px solid var(--color-red);
+  padding: 12px;
+  border-radius: 4px;
+  width: 200px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.threat-popover .title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.threat-popover .risk-score {
+  font-size: 12px;
+  color: var(--color-warm-neutral-gray);
+}
+
+.side-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.intelligence-sequence, .recent-anomalies {
+  background-color: var(--color-deep-charcoal);
+  border: 1px solid var(--color-graphite);
+  border-radius: 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sequence-steps {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.seq-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.seq-step.active {
+  color: var(--color-electric-blue);
+}
+
+.seq-step.pending {
+  color: var(--color-graphite);
+}
+
+.anomaly-list {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.anomaly-item {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 16px;
+}
+
+.anomaly-item .time {
+  color: var(--color-warm-neutral-gray);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.anomaly-item .desc {
+  font-size: 13px;
+  line-height: 1.5;
+}

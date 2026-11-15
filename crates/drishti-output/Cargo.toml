@@ -1,0 +1,15 @@
+[package]
+name = "drishti-output"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+drishti-domain.workspace = true
+
+[dev-dependencies]
+uuid.workspace = true
+chrono.workspace = true
+

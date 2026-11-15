@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRISHTI Threat Intelligence</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --glass-bg: rgba(30, 41, 59, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --safe: #10b981;
+    }
+
+    body {
+      width: 400px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .demo-badge {
+      display: none;
+      background: var(--warning);
+      color: #000;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .glass-panel h3 {
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .threat-title {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      color: var(--danger);
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .evidence-item {
+      font-size: 12px;
+      margin-bottom: 8px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .evidence-item strong {
+      display: block;
+      color: var(--accent);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-approve { border-color: var(--safe); color: var(--safe); }
+    .btn-approve:hover { background: var(--safe); color: #000; }
+    
+    .btn-reject { border-color: var(--danger); color: var(--danger); }
+    .btn-reject:hover { background: var(--danger); color: #000; }
+    
+    .btn-investigate { border-color: var(--accent); color: var(--accent); }
+    .btn-investigate:hover { background: var(--accent); color: #000; }
+
+    #overlay {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>DRISHTI INTELLIGENCE</h1>
+    <span id="demo-badge" class="demo-badge">DEMO DATA</span>
+  </div>
+
+  <div id="content">Loading threat data...</div>
+
+  <div id="overlay">
+    <h2 id="overlay-text" style="color: var(--safe);">Decision Submitted</h2>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

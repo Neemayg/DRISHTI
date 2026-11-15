@@ -1,0 +1,38 @@
+[
+  {
+    "protocol": "tcp",
+    "src_ip": "192.168.1.105",
+    "dst_ip": "10.0.0.50",
+    "src_port": 50003,
+    "dst_port": 22,
+    "duration_sec": 180.0,
+    "src_bytes": 45000,
+    "dst_bytes": 1200,
+    "src_pkts": 120,
+    "dst_pkts": 15
+  },
+  {
+    "protocol": "tcp",
+    "src_ip": "192.168.1.105",
+    "dst_ip": "10.0.0.50",
+    "src_port": 50001,
+    "dst_port": 80,
+    "duration_sec": 0.3,
+    "src_bytes": 100,
+    "dst_bytes": 60,
+    "src_pkts": 2,
+    "dst_pkts": 1
+  },
+  {
+    "protocol": "tcp",
+    "src_ip": "192.168.1.105",
+    "dst_ip": "10.0.0.50",
+    "src_port": 50002,
+    "dst_port": 443,
+    "duration_sec": 15.0,
+    "src_bytes": 2500,
+    "dst_bytes": 400,
+    "src_pkts": 20,
+    "dst_pkts": 4
+  }
+]

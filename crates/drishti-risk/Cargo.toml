@@ -1,0 +1,9 @@
+[package]
+name = "drishti-risk"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+drishti-domain.workspace = true

@@ -1,0 +1,30 @@
+# Rust build output
+/target
+Cargo.lock
+
+# Python cache & artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Node & Frontend
+node_modules/
+dist/
+.env.local
+.env.*.local
+
+# Python virtualenvs & scratch
+venv/
+.venv/
+scratch/
+

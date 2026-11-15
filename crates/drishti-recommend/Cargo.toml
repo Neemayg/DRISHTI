@@ -1,0 +1,11 @@
+[package]
+name = "drishti-recommend"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+uuid.workspace = true
+drishti-domain.workspace = true

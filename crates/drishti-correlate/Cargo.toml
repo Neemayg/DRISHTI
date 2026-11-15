@@ -1,0 +1,11 @@
+[package]
+name = "drishti-correlate"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+uuid.workspace = true
+chrono.workspace = true
+drishti-domain.workspace = true

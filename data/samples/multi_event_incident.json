@@ -1,0 +1,38 @@
+[
+  {
+    "protocol": "udp",
+    "src_ip": "192.168.1.105",
+    "dst_ip": "10.0.0.50",
+    "src_port": 45120,
+    "dst_port": 53,
+    "duration_sec": 0.5,
+    "src_bytes": 120,
+    "dst_bytes": 80,
+    "src_pkts": 2,
+    "dst_pkts": 1
+  },
+  {
+    "protocol": "tcp",
+    "src_ip": "192.168.1.105",
+    "dst_ip": "10.0.0.50",
+    "src_port": 45121,
+    "dst_port": 80,
+    "duration_sec": 12.0,
+    "src_bytes": 1500,
+    "dst_bytes": 300,
+    "src_pkts": 15,
+    "dst_pkts": 3
+  },
+  {
+    "protocol": "tcp",
+    "src_ip": "192.168.1.105",
+    "dst_ip": "10.0.0.50",
+    "src_port": 45122,
+    "dst_port": 443,
+    "duration_sec": 150.0,
+    "src_bytes": 10500,
+    "dst_bytes": 500,
+    "src_pkts": 50,
+    "dst_pkts": 5
+  }
+]
